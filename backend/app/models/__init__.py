@@ -1,0 +1,43 @@
+"""ORM model exports for Alembic metadata discovery."""
+
+from app.models.core import (
+    AiRun,
+    Allocation,
+    AuditLog,
+    CustodyCheckpoint,
+    DistributionReport,
+    Donation,
+    DonationItem,
+    DonorProfile,
+    EvidenceAttachment,
+    IdempotencyKey,
+    Location,
+    Ngo,
+    NgoCapacityWindow,
+    NgoDocument,
+    NgoMembership,
+    Notification,
+    OperationalException,
+    Profile,
+)
+
+__all__ = [
+    "AiRun",
+    "Allocation",
+    "AuditLog",
+    "CustodyCheckpoint",
+    "DistributionReport",
+    "Donation",
+    "DonationItem",
+    "DonorProfile",
+    "EvidenceAttachment",
+    "IdempotencyKey",
+    "Location",
+    "Ngo",
+    "NgoCapacityWindow",
+    "NgoDocument",
+    "NgoMembership",
+    "Notification",
+    "OperationalException",
+    "Profile",
+]

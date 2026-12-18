@@ -1,0 +1,430 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* White theme: full colour values */
+  --rf-bg-canvas: #ffffff;
+  --rf-bg-surface: #ffffff;
+  --rf-bg-elevated: #f5f5f3;
+  --rf-border-subtle: #ebebe8;
+  --rf-border-strong: #d6d6d0;
+  --rf-text-primary: #141413;
+  --rf-text-secondary: #55554f;
+  --rf-text-muted: #8a8a83;
+  --rf-primary: #3f5238;
+  --rf-primary-soft: #eef2ea;
+  --rf-primary-foreground: #ffffff;
+  --rf-success: #456b45;
+  --rf-success-soft: #e8f0e7;
+  --rf-warning: #96643a;
+  --rf-warning-soft: #f5ece2;
+  --rf-danger: #9a463b;
+  --rf-danger-soft: #f7e7e3;
+  --rf-cold-chain: #465e6c;
+  --rf-cold-chain-soft: #e7edf0;
+
+
+  --rf-hero-bg-light: url('/hero-frames/hero-light.png');
+  --rf-hero-bg-dark: url('/hero-frames/hero-dark.png');
+
+  /* Same colours as RGB channels, so Tailwind opacity modifiers work */
+  --rf-bg-canvas-rgb: 255 255 255;
+  --rf-bg-surface-rgb: 255 255 255;
+  --rf-bg-elevated-rgb: 245 245 243;
+  --rf-border-subtle-rgb: 235 235 232;
+  --rf-border-strong-rgb: 214 214 208;
+  --rf-text-primary-rgb: 20 20 19;
+  --rf-text-secondary-rgb: 85 85 79;
+  --rf-text-muted-rgb: 138 138 131;
+  --rf-primary-rgb: 63 82 56;
+  --rf-primary-soft-rgb: 238 242 234;
+  --rf-primary-foreground-rgb: 255 255 255;
+  --rf-success-rgb: 69 107 69;
+  --rf-success-soft-rgb: 232 240 231;
+  --rf-warning-rgb: 150 100 58;
+  --rf-warning-soft-rgb: 245 236 226;
+  --rf-danger-rgb: 154 70 59;
+  --rf-danger-soft-rgb: 247 231 227;
+  --rf-cold-chain-rgb: 70 94 108;
+  --rf-cold-chain-soft-rgb: 231 237 240;
+}
+
+.dark {
+  --rf-bg-canvas: #0f0f0e;
+  --rf-bg-surface: #161615;
+  --rf-bg-elevated: #20201e;
+  --rf-border-subtle: #2a2a27;
+  --rf-border-strong: #3b3b37;
+  --rf-text-primary: #f5f5f2;
+  --rf-text-secondary: #c4c4bc;
+  --rf-text-muted: #8f8f87;
+  --rf-primary: #a7b89b;
+  --rf-primary-soft: #263021;
+  --rf-primary-foreground: #121510;
+  --rf-success: #93b093;
+  --rf-success-soft: #1e2a1e;
+  --rf-warning: #d2a678;
+  --rf-warning-soft: #33271a;
+  --rf-danger: #d08a7e;
+  --rf-danger-soft: #33201c;
+  --rf-cold-chain: #9bb4c2;
+  --rf-cold-chain-soft: #1d2a31;
+
+  --rf-bg-canvas-rgb: 15 15 14;
+  --rf-bg-surface-rgb: 22 22 21;
+  --rf-bg-elevated-rgb: 32 32 30;
+  --rf-border-subtle-rgb: 42 42 39;
+  --rf-border-strong-rgb: 59 59 55;
+  --rf-text-primary-rgb: 245 245 242;
+  --rf-text-secondary-rgb: 196 196 188;
+  --rf-text-muted-rgb: 143 143 135;
+  --rf-primary-rgb: 167 184 155;
+  --rf-primary-soft-rgb: 38 48 33;
+  --rf-primary-foreground-rgb: 18 21 16;
+  --rf-success-rgb: 147 176 147;
+  --rf-success-soft-rgb: 30 42 30;
+  --rf-warning-rgb: 210 166 120;
+  --rf-warning-soft-rgb: 51 39 26;
+  --rf-danger-rgb: 208 138 126;
+  --rf-danger-soft-rgb: 51 32 28;
+  --rf-cold-chain-rgb: 155 180 194;
+  --rf-cold-chain-soft-rgb: 29 42 49;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background-color: var(--rf-bg-canvas);
+    color: var(--rf-text-primary);
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--rf-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-data {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-bodoni {
+  font-family: 'Bodoni MT Black', 'Bodoni 72 Lt BT', 'Bodoni MT', 'Georgia', 'Times New Roman', serif;
+}
+
+.hero-backdrop {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--rf-hero-bg-light);
+  background-position: center;
+  background-size: cover;
+  filter: blur(40px) saturate(1.05);
+  opacity: 0.5;
+}
+
+.dark .hero-backdrop {
+  background-image: var(--rf-hero-bg-dark);
+}
+
+.frontpage-backdrop {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--rf-hero-bg-light);
+  background-position: center;
+  background-size: cover;
+  filter: blur(40px) saturate(1.05);
+  opacity: 0.4;
+}
+
+.dark .frontpage-backdrop {
+  background-image: var(--rf-hero-bg-dark);
+}
+
+/* Animated light + light-green gradient backdrop for the sections below the hero */
+.landing-gradient-bg,
+.page-gradient-bg {
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fcf6 30%, #eef6e7 100%);
+}
+
+/* Fixed version used on every other page and panel */
+.page-gradient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.landing-gradient-bg::before,
+.page-gradient-bg::before {
+  content: '';
+  position: absolute;
+  inset: -20% -12% -8%;
+  background:
+    radial-gradient(46% 44% at 18% 88%, rgba(188, 223, 166, 0.6), transparent 70%),
+    radial-gradient(42% 40% at 82% 92%, rgba(212, 236, 194, 0.68), transparent 72%),
+    radial-gradient(38% 34% at 50% 102%, rgba(226, 243, 212, 0.75), transparent 70%);
+  filter: blur(8px);
+  animation: landing-gradient-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.dark .landing-gradient-bg,
+.dark .page-gradient-bg {
+  background: linear-gradient(180deg, #0f0f0e 0%, #12170f 30%, #172313 100%);
+}
+
+.dark .landing-gradient-bg::before,
+.dark .page-gradient-bg::before {
+  background:
+    radial-gradient(46% 44% at 18% 88%, rgba(112, 152, 92, 0.32), transparent 70%),
+    radial-gradient(42% 40% at 82% 92%, rgba(132, 172, 108, 0.28), transparent 72%),
+    radial-gradient(38% 34% at 50% 102%, rgba(150, 190, 124, 0.24), transparent 70%);
+}
+
+@keyframes landing-gradient-drift {
+  0% {
+    transform: translate3d(-4%, 2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -2%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2%, 1%, 0) scale(1.03);
+  }
+}
+
+/* Subtle cursor follower (desktop, fine pointer only) */
+.rf-cursor,
+.rf-cursor-dot,
+.rf-cursor-ring {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.rf-cursor.is-visible,
+.rf-cursor.is-visible .rf-cursor-dot,
+.rf-cursor.is-visible .rf-cursor-ring {
+  opacity: 1;
+}
+
+.rf-cursor-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--rf-primary);
+  will-change: transform;
+}
+
+.rf-cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 9999px;
+  border: 1px solid var(--rf-border-strong);
+  will-change: transform;
+  transition:
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.rf-cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: var(--rf-primary);
+}
+
+@media (pointer: fine) {
+  html.rf-custom-cursor,
+  html.rf-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Glassmorphism buttons across every page and panel.
+   Keeps each button's own colour and radius, and adds a glass surface, rim,
+   highlight, blur and smooth hover/press feedback on top. */
+button:not(.landing-header *),
+a.glass-button:not(.landing-header *),
+a.inline-flex[class*='rounded-full']:not(.landing-header *) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.08));
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 8px 22px -14px rgba(0, 0, 0, 0.32);
+  transition:
+    background-image 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark button:not(.landing-header *),
+.dark a.glass-button:not(.landing-header *),
+.dark a.inline-flex[class*='rounded-full']:not(.landing-header *) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.17);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 10px 24px -14px rgba(0, 0, 0, 0.65);
+}
+
+button:not(:disabled):not(.landing-header *):hover,
+a.glass-button:not(.landing-header *):hover,
+a.inline-flex[class*='rounded-full']:not(.landing-header *):hover {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.16));
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 30px -14px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.03);
+}
+
+.dark button:not(:disabled):not(.landing-header *):hover,
+.dark a.glass-button:not(.landing-header *):hover,
+.dark a.inline-flex[class*='rounded-full']:not(.landing-header *):hover {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.07));
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 32px -14px rgba(0, 0, 0, 0.75);
+}
+
+button:not(:disabled):not(.landing-header *):active,
+a.glass-button:not(.landing-header *):active,
+a.inline-flex[class*='rounded-full']:not(.landing-header *):active {
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(0.97);
+}
+
+.dark button:not(:disabled):not(.landing-header *):active,
+.dark a.glass-button:not(.landing-header *):active,
+.dark a.inline-flex[class*='rounded-full']:not(.landing-header *):active {
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+button:not(.landing-header *):disabled {
+  filter: saturate(0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 14px -12px rgba(0, 0, 0, 0.3);
+}
+
+.dark button:not(.landing-header *):disabled {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 14px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Glassmorphism panels (cards, tiles, drawers, form panels) across every page and panel */
+:is(div, section, article, aside, li, form):is([class*='rounded-']):is([class*='border-border'], [class*='border-white']):not([class*='-soft']):not(.landing-header *) {
+  background-color: rgb(var(--rf-bg-surface-rgb) / 0.55);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08));
+  border-color: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 34px -24px rgba(0, 0, 0, 0.32);
+}
+
+.dark :is(div, section, article, aside, li, form):is([class*='rounded-']):is([class*='border-border'], [class*='border-white']):not([class*='-soft']):not(.landing-header *) {
+  background-color: rgb(var(--rf-bg-surface-rgb) / 0.5);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 36px -22px rgba(0, 0, 0, 0.65);
+}
+
+/* Soft status panels get the glass rim and blur, but keep their colour tint */
+:is(div, section, article, aside, li):is([class*='rounded-']):is([class*='border']):is([class*='bg-primary-soft'], [class*='bg-danger-soft'], [class*='bg-warning-soft'], [class*='bg-success-soft']) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06));
+  border-color: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 12px 28px -24px rgba(0, 0, 0, 0.3);
+}
+
+.dark :is(div, section, article, aside, li):is([class*='rounded-']):is([class*='border']):is([class*='bg-primary-soft'], [class*='bg-danger-soft'], [class*='bg-warning-soft'], [class*='bg-success-soft']) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 28px -22px rgba(0, 0, 0, 0.55);
+}
+
+/* Soft fade for the scroll story captions */
+@keyframes rf-story-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rf-story-caption {
+  animation: rf-story-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

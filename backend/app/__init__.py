@@ -1,0 +1,1 @@
+"""MealOnWheel backend application package."""

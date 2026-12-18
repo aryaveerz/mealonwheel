@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: mealonwheel-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "false"
+      - key: PORT
+        value: "8000"
+      - key: API_BASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET_OR_JWKS_URL
+        sync: false
+      - key: STORAGE_PROVIDER
+        value: supabase
+      - key: STORAGE_SIGNING_SECRET
+        sync: false
+      - key: STORAGE_BUCKET_NGO_DOCS
+        value: ngo-verification
+      - key: STORAGE_BUCKET_EVIDENCE
+        value: distribution-evidence
+      - key: HANDOVER_PIN_HMAC_SECRET
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: brevo
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM_NAME
+        value: MealOnWheel
+      - key: EMAIL_FROM_ADDRESS
+        sync: false
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
+      - key: ROUTING_PROVIDER
+        value: google_routes
+      - key: PLACES_PROVIDER
+        value: google_places
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: AUTH_OTP_REDIRECT_URL
+        sync: false
