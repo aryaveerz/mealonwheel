@@ -81,8 +81,15 @@ class LocalSignedStorageProvider:
 
     def resolve_local_file(self, bucket: str, object_path: str) -> Path:
         """Safely resolve a local file path inside the bucket directory without path traversal."""
+        cleaned = object_path.strip()
+        if not cleaned or "\\" in object_path or "\x00" in object_path:
+            raise AppError(
+                code="INVALID_OBJECT_PATH",
+                message="Invalid storage object path.",
+                status_code=status.HTTP_400_BAD_REQUEST,
+            )
         bucket_dir = (self._root / bucket).resolve()
-        target = (bucket_dir / object_path).resolve()
+        target = (bucket_dir / cleaned).resolve()
         if not target.is_relative_to(bucket_dir) or target == bucket_dir:
             raise AppError(
                 code="INVALID_OBJECT_PATH",

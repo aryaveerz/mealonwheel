@@ -32,6 +32,8 @@ def test_production_blocks_dev_secrets_and_wildcard_cors() -> None:
         Settings(
             app_env="production",
             demo_mode=False,
+            storage_signing_secret="dev-only-signing-secret-change-in-prod",
+            handover_pin_hmac_secret="dev-only-hmac-secret-change-in-prod",
             cors_allowed_origins="https://mealonwheel.vercel.app",
         )
 
