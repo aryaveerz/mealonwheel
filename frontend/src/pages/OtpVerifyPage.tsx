@@ -162,15 +162,28 @@ export function OtpVerifyPage() {
 
       let me: UserProfile | null = null;
       let created = false;
+      let needsOnboarding = false;
       if (result.profile_exists) {
         try {
           me = await apiClient.getMe();
         } catch (err) {
-          if (!(err instanceof ApiRequestError && err.code === 'PROFILE_NOT_FOUND')) throw err;
+          if (err instanceof ApiRequestError && err.code === 'MEMBERSHIP_INACTIVE') {
+            needsOnboarding = true;
+            me = {
+              id: result.user_id,
+              email,
+              display_name: displayName || email.split('@')[0].slice(0, 60),
+              role: 'NGO_MEMBER',
+              account_status: 'ACTIVE',
+            };
+          } else if (!(err instanceof ApiRequestError && err.code === 'PROFILE_NOT_FOUND')) {
+            throw err;
+          }
         }
       }
       if (!me) {
         created = true;
+        needsOnboarding = true;
         me = await apiClient.bootstrapProfile({
           display_name: displayName || email.split('@')[0].slice(0, 60),
           role: roleParam === 'NGO' ? 'NGO_MEMBER' : 'DONOR',
@@ -180,10 +193,15 @@ export function OtpVerifyPage() {
       setVerified(true);
       toast.success(created ? 'Account verified and created.' : 'Signed in with email code.');
       window.setTimeout(() => {
-        if (created) {
-          navigate(roleParam === 'NGO' ? '/onboarding?role=ngo' : '/onboarding?role=donor', {
-            replace: true,
-          });
+        if (needsOnboarding) {
+          navigate(
+            me?.role === 'NGO_MEMBER' || roleParam === 'NGO'
+              ? '/onboarding?role=ngo'
+              : '/onboarding?role=donor',
+            {
+              replace: true,
+            }
+          );
         } else {
           navigate(homeForProfile(me as UserProfile), { replace: true });
         }

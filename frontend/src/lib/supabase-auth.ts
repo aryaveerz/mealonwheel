@@ -4,7 +4,7 @@ import { persistSession, type Session } from './auth';
 import { clearAccessToken, storeAccessToken, supabase } from './supabase';
 
 export type SupabaseAuthResult =
-  | { ok: true; session: Session; requiresEmailConfirmation?: boolean }
+  | { ok: true; session: Session; requiresEmailConfirmation?: boolean; needsOnboarding?: boolean }
   | { ok: false; error: string };
 
 export function persistProfileSession(
@@ -54,6 +54,47 @@ export async function supabaseSignIn(email: string, password: string): Promise<S
     const session = persistProfileSession(me, normalizedEmail, normalizedEmail);
     return { ok: true, session };
   } catch (err) {
+    if (err instanceof ApiRequestError && err.code === 'PROFILE_NOT_FOUND') {
+      const meta = (data.session.user.user_metadata ?? {}) as Record<string, unknown>;
+      const rawName = typeof meta.display_name === 'string' ? meta.display_name.trim() : '';
+      const displayName = rawName || normalizedEmail.split('@')[0].slice(0, 60);
+      const requestedRole = meta.requested_role === 'NGO' ? 'NGO_MEMBER' : 'DONOR';
+      try {
+        const bootstrapped = await apiClient.bootstrapProfile({
+          display_name: displayName,
+          role: requestedRole,
+        });
+        const session = persistProfileSession(bootstrapped, normalizedEmail, displayName);
+        return { ok: true, session, needsOnboarding: true };
+      } catch (bootstrapErr) {
+        clearAccessToken();
+        await supabase.auth.signOut();
+        return {
+          ok: false,
+          error:
+            bootstrapErr instanceof Error
+              ? bootstrapErr.message
+              : 'Unable to finish setting up your profile.',
+        };
+      }
+    }
+    if (err instanceof ApiRequestError && err.code === 'MEMBERSHIP_INACTIVE') {
+      const meta = (data.session.user.user_metadata ?? {}) as Record<string, unknown>;
+      const rawName = typeof meta.display_name === 'string' ? meta.display_name.trim() : '';
+      const displayName = rawName || normalizedEmail.split('@')[0].slice(0, 60);
+      const session = persistProfileSession(
+        {
+          id: data.session.user.id,
+          email: normalizedEmail,
+          display_name: displayName,
+          role: 'NGO_MEMBER',
+          account_status: 'ACTIVE',
+        },
+        normalizedEmail,
+        displayName
+      );
+      return { ok: true, session, needsOnboarding: true };
+    }
     clearAccessToken();
     await supabase.auth.signOut();
     return {

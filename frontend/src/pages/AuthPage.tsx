@@ -105,6 +105,13 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
         setError(result.error);
         return;
       }
+      if (result.needsOnboarding) {
+        toast.info('Complete your organization onboarding to continue.');
+        navigate(result.session.role === 'NGO' ? '/onboarding?role=ngo' : '/onboarding?role=donor', {
+          replace: true,
+        });
+        return;
+      }
       toast.success(COPY.auth.signedIn);
       const from = (location.state as { from?: string } | null)?.from;
       const fallback = result.session.role === 'NGO' ? '/recipient' : '/donor';
