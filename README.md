@@ -218,45 +218,7 @@ Open `http://localhost:5173`.
 
 To run the frontend without the backend, set `VITE_DEMO_MODE=true` in `frontend/.env.local`. The in-browser demo store uses the same workflows and data model as the live API.
 
-## Email OTP Authentication
 
-The login and signup pages support two paths:
-
-1. **Password auth** through Supabase Auth.
-2. **Email code auth** through MealOnWheel + Brevo.
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant F as Frontend
-    participant A as Backend
-    participant E as Brevo
-    participant S as Supabase Auth
-
-    U->>F: Enter email on login or signup
-    F->>A: POST /api/v1/auth/otp/request
-    A->>A: Hash 6-digit code, store challenge (10 min TTL)
-    A->>E: Send branded MealOnWheel HTML email
-    E-->>U: OTP email
-    U->>F: Enter 6 digits on /verify-otp
-    F->>A: POST /api/v1/auth/otp/verify
-    A->>A: Check hash, expiry, attempts
-    A->>S: Create or find user, generate admin link
-    S-->>A: Verified session tokens
-    A-->>F: Access + refresh tokens, profile_exists
-    alt New account
-        F->>A: POST /api/v1/auth/bootstrap
-        A-->>F: New profile
-    end
-    F-->>U: Route to donor, recipient, or onboarding
-```
-
-OTP rules:
-
-- 6 digits, stored only as an HMAC-SHA256 hash.
-- 10 minute expiry, 60 second resend cooldown, 5 attempt limit, single use.
-- Branded HTML email contains the code and expiry message.
-- Existing Supabase password accounts keep working because the OTP session exchange never changes the account password.
 
 ## Matching and Safety Rules
 
@@ -273,39 +235,6 @@ Matching is deterministic and rule-based. AI never decides safety or eligibility
 - Multi-recipient allocations lock `donation_items` by ascending id, then `ngo_capacity_windows` by `ngo_id, id` to prevent deadlocks and oversell.
 - Protected mutations accept `Idempotency-Key`; a reused key with a different payload returns `409 Conflict`.
 
-## Environment Variables
-
-| Variable | Scope | Purpose |
-| --- | --- | --- |
-| `APP_ENV` | Backend | `development`, `test`, `staging`, or `production` |
-| `DEMO_MODE` | Backend | Demo headers; must be `false` in production |
-| `DATABASE_URL` | Backend | PostgreSQL async URL (`postgresql+psycopg://...`) |
-| `SUPABASE_URL` | Backend | Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Backend | Server-side Supabase admin key; never expose to the browser |
-| `SUPABASE_JWT_SECRET_OR_JWKS_URL` | Backend | Supabase JWKS URL or HMAC secret for JWT verification |
-| `STORAGE_PROVIDER` | Backend | `supabase` for live buckets, `local` for offline tests |
-| `STORAGE_SIGNING_SECRET` | Backend | HMAC secret for the local signed URL adapter |
-| `STORAGE_BUCKET_NGO_DOCS` | Backend | Private bucket for NGO verification documents |
-| `STORAGE_BUCKET_EVIDENCE` | Backend | Private bucket for distribution evidence |
-| `HANDOVER_PIN_HMAC_SECRET` | Backend | HMAC secret for handover PINs and OTP hashes |
-| `EMAIL_PROVIDER` | Backend | `brevo` in production, `console` for tests |
-| `EMAIL_API_KEY` | Backend | Brevo v3 API key |
-| `EMAIL_FROM_ADDRESS` | Backend | Brevo-verified sender email |
-| `EMAIL_FROM_NAME` | Backend | Sender display name |
-| `AUTH_OTP_REDIRECT_URL` | Backend | Redirect used when Supabase issues the OTP session |
-| `ROUTING_PROVIDER` | Backend | `google_routes` or `haversine` |
-| `PLACES_PROVIDER` | Backend | `google_places` or `none` |
-| `GOOGLE_MAPS_API_KEY` | Backend | Server key for Routes and Places API (New) |
-| `LLM_PROVIDER` | Backend | `gemini` or `none` |
-| `LLM_API_KEY` | Backend | Gemini API key; AI falls back cleanly when unavailable |
-| `CORS_ALLOWED_ORIGINS` | Backend | Comma-separated frontend origins |
-| `VITE_API_BASE_URL` | Frontend | Render backend base URL |
-| `VITE_SUPABASE_URL` | Frontend | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Frontend | Supabase publishable key (browser-safe) |
-| `VITE_DEMO_MODE` | Frontend | `false` for live API, `true` for local demo store |
-| `VITE_LIVE_DEMO_AUTH` | Frontend | `false` for real auth, `true` for seeded persona demo |
-
-Copy `.env.example` and `frontend/.env.example` for all keys. Never commit `.env`, `.env.local`, or provider keys.
 
 ## Testing
 
